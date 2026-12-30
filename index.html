@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MarginMap</title>
+<meta name="claude:search" content="MarginMap is an interactive sales dashboard app on the public Superstore dataset, with a front page, an overview dashboard, a year against year comparison, automatic insights and a data page. A person can load their own CSV or Excel file, match its columns, and every page adapts to it. Animated charts, light and dark mode. Similar to a Power BI sales report.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>{let t='';try{t=localStorage.getItem('marginmap-mode')||''}catch{}document.documentElement.dataset.mode=t||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8h-5v-5H8v5H3z"/></symbol>
+<symbol id="i-over" viewBox="0 0 20 20"><path d="M3 3h6v8H3zM11 3h6v5h-6zM11 11h6v6h-6zM3 14h6v3H3z"/></symbol>
+<symbol id="i-cmp" viewBox="0 0 20 20"><path d="M4 17V9M8 17V4M13 17v-6M17 17V6"/></symbol>
+<symbol id="i-ins" viewBox="0 0 20 20"><path d="M7.5 15h5M8.5 18h3M10 2a5.5 5.5 0 0 0-3 10v1h6v-1a5.5 5.5 0 0 0-3-10z"/></symbol>
+<symbol id="i-data" viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 8h14M3 12h14M8 4v12"/></symbol>
+<symbol id="i-up" viewBox="0 0 20 20"><path d="M10 13V3M6 7l4-4 4 4M3 13v4h14v-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.400 1.400M14.600 14.600L16 16M16 4l-1.400 1.400M5.400 14.600L4 16"/></symbol>
+<symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.5 12z"/></symbol>
+<symbol id="i-go" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+<symbol id="i-swap" viewBox="0 0 20 20"><path d="M3 7h13l-3-3M17 13H4l3 3"/></symbol>
+</defs></svg>
+<nav id="nav" aria-label="Pages">
+<a class="brand" href="#home" aria-label="Home"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="var(--blue)"/><path d="M8 21l5-6 4 3 7-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MarginMap</span></a>
+<a href="#home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+<a href="#overview"><svg class="ic"><use href="#i-over"/></svg><span>Overview</span></a>
+<a href="#compare"><svg class="ic"><use href="#i-cmp"/></svg><span>Compare</span></a>
+<a href="#insights"><svg class="ic"><use href="#i-ins"/></svg><span>Insights</span></a>
+<a href="#data"><svg class="ic"><use href="#i-data"/></svg><span>Data</span></a>
+</nav>
+<div id="shell">
+<header id="head"><div class="ht"><h1 id="ttl">MarginMap</h1><p class="sub" id="src">Loading data…</p></div>
+<button id="theme" class="icb" aria-label="Switch between light and dark mode" title="Light or dark"><svg class="ic sun"><use href="#i-sun"/></svg><svg class="ic moon"><use href="#i-moon"/></svg></button></header>
+<div id="bar" hidden><div class="seg" id="yr" role="group" aria-label="Year"></div><select id="f-region" aria-label="Region"></select><select id="f-cat" aria-label="Category"></select><select id="f-seg" aria-label="Segment"></select><span id="subchip"></span><button id="reset" class="link" hidden>Clear filters</button></div>
+<p id="msg" role="status"></p>
+<main>
+
+<section class="view" id="v-home">
+<div class="hero"><div class="htx"><h2 id="hh">Sales performance</h2><p id="hp"></p><div class="cta"><a class="btn w" href="#overview">Open overview <svg class="ic"><use href="#i-go"/></svg></a><a class="btn o" href="#data">Use my own data</a></div></div><svg id="hc" role="img" aria-label="Sales over time"></svg></div>
+<div class="g" id="ht"></div>
+</section>
+
+<section class="view" id="v-overview" hidden><div class="g">
+<div id="kp" class="dc"></div>
+<div class="card c8"><div class="hd"><div><h2 id="trh"></h2><p class="sub" id="trs"></p></div><div class="seg s" data-measure role="group" aria-label="Measure"></div></div><svg class="ch" id="tr" role="img" aria-label="Trend over time"></svg></div>
+<div class="card c4" id="b-disc"><div class="hd"><div><h2>Discount impact on profit</h2><p class="sub" id="dish"></p></div></div><svg class="ch" id="dis" role="img" aria-label="Profit by discount level"></svg></div>
+<div id="dims" class="dc"></div>
+<div class="card c6" id="b-top"><h2>Top products</h2><p class="sub" id="toph"></p><div id="top" class="mt"></div></div>
+<div class="card c6" id="b-sub"><h2 id="subt"></h2><p class="sub" id="subh"></p><div id="sub" class="mt"></div></div>
+</div></section>
+
+<section class="view" id="v-compare" hidden>
+<div class="card pickr"><label for="pa">Compare<select id="pa"></select></label><button id="swap" class="icb" aria-label="Swap the two periods" title="Swap"><svg class="ic"><use href="#i-swap"/></svg></button><label for="pb">With<select id="pb"></select></label><p class="sub" id="cn"></p></div>
+<div class="g" id="cg"><div id="ck" class="dc"></div>
+<div class="card c8"><div class="hd"><div><h2 id="cth"></h2><p class="sub" id="cts"></p></div><div class="seg s" data-measure role="group" aria-label="Measure"></div></div><svg class="ch" id="ct" role="img" aria-label="The two periods over time"></svg></div>
+<div class="card c4"><h2 id="cyh"></h2><p class="sub">Select a bar to compare it</p><svg class="ch mt" id="cy" role="img" aria-label="Every period"></svg></div>
+<div class="card c12"><div class="hd"><div><h2 id="cdh"></h2><p class="sub" id="cds"></p></div><div class="seg s" id="cdim" role="group" aria-label="Break down by"></div></div><div id="cd"></div></div></div>
+</section>
+
+<section class="view" id="v-insights" hidden>
+<div class="hd"><div class="seg" id="it" role="group" aria-label="Type of insight"></div><button class="btn p sm" id="copy">Copy all as text</button></div>
+<div class="g" id="il"></div></section>
+
+<section class="view" id="v-data" hidden><div class="g">
+<div class="card c6 drop" id="drop"><svg class="ic xl"><use href="#i-up"/></svg><h2>Drop a CSV or Excel file</h2><p class="sub">It stays in this browser and is still here after a refresh.</p><span class="btn p file">Choose a file<input type="file" id="file" accept=".csv,.xlsx,.xls" aria-label="Choose a CSV or Excel file"></span><button class="link" id="sample" hidden>Remove my file and use the sample</button></div>
+<div class="card c6"><h2>This data</h2><dl id="facts"></dl></div>
+<div class="card c12"><h2>Match your columns</h2><p class="sub">Date and Sales are required. Leave the rest on “Not in my file” and the pages adjust.</p><div id="map"></div></div>
+<div class="card c12"><h2>First rows</h2><div class="scroll mt"><table id="prev"></table></div></div>
+</div></section>
+</main></div><div id="tip" hidden></div><div id="over" hidden>Drop the file to load it</div>
+<script src="app.js"></script></body></html>
