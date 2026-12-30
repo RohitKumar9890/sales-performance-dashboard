@@ -186,7 +186,6 @@ async function sample(){const r=await fetch('Superstore_Sales.csv');if(!r.ok)thr
 const store=(mode,f)=>new Promise(ok=>{try{const q=indexedDB.open('marginmap',1);q.onupgradeneeded=()=>q.result.createObjectStore('data');q.onerror=()=>ok();q.onsuccess=()=>{try{const t=q.result.transaction('data',mode),r=f(t.objectStore('data'));t.oncomplete=()=>{ok(r.result);q.result.close()};t.onerror=t.onabort=()=>ok()}catch{ok()}}}catch{ok()}});
 function keep(){if(own)store('readwrite',s=>s.put({RAW,map,cur,fname},'file'))}
 async function restore(){const f=await Promise.race([store('readonly',s=>s.get('file')),new Promise(r=>setTimeout(r,1500))]);if(!f)return false;try{RAW=f.RAW;map=f.map;cur=f.cur;fname=f.fname;own=true;apply(RAW,map);return true}catch{own=false;return false}}
-async function start(st){try{if(!await restore())await sample();if(st?.S){for(const k in S)if(st.S[k]&&uniq(k).some(v=>String(v)===st.S[k]))S[k]=st.S[k];if(st.M)M=st.M}}catch{$('src').textContent='';msg('The sample data did not load. Open Data to load your own file.',1)}route()}
-window.claude?.hot?.snapshot(()=>own?{}:{S:{...S},M});
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+async function start(){try{if(!await restore())await sample();}catch{$('src').textContent='';msg('The sample data did not load. Open Data to load your own file.',1)}route()}
+start();
 }
