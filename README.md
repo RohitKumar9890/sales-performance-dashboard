@@ -1,46 +1,29 @@
 # MarginMap
 
-MarginMap is an interactive sales dashboard that shows where a retailer makes and loses money, built on 9,994 order lines from 2014 to 2017.
+A sales dashboard I made to answer one question: which sales actually make money?
 
-**Live demo:** https://marginmap-lime.vercel.app
+It uses the Sample Superstore dataset, which has 9,994 order lines from a US office supplies store between 2014 and 2017.
 
-![Dashboard](dashboard.png)
+Live: https://marginmap-lime.vercel.app
 
-## Pages
+![MarginMap overview page](dashboard.png)
 
-- **Home**: the headline result and links to every page
-- **Overview**: sales, profit, margin, orders, trend, discounts, regions, categories, segments, top products and sub-categories. Select a bar to filter everything
-- **Compare**: any two years side by side, with what went up and down. Years with missing months are compared on the months they share
-- **Insights**: findings worked out from the data, sorted by importance
-- **Data**: load a CSV or Excel file and match its columns
+## What I found
 
-Light and dark mode are included.
+The store sold $2.30M and kept about 12.5% of it as profit, but discounts are eating into that. Items sold at more than 20% off brought in $363K and still lost $135K.
 
-## Findings
+Tables are the worst case. The store sold $207K worth of them and lost $17.7K.
 
-- Sales grew 20.4% in 2017 to $733K, while profit margin slipped 0.7 points.
-- Order lines sold at more than a 20% discount lost about $135K in total. Lines at 20% or less earned about $422K.
-- Tables are the biggest loss-making sub-category, at -$17.7K on $207K of sales.
+2017 looks like a great year at first, with sales up 20.4%. Margin went the other way though, from 13.4% to 12.7%. Sales also depend a lot on the last three months of the year, which bring in around 38% of the total.
 
-## Use your own data
+If this were a real store, I'd look at the discount policy first.
 
-Open **Data** and drop a CSV or Excel file. Only a date and a sales column are required. Charts that need a missing column are hidden. The file stays in your browser and is not uploaded anywhere.
+## What's in it
 
-## Run it locally
+The overview page has sales, profit, margin and orders, and you can click a region, category, segment or sub-category to filter everything. There's a page to compare two years, and one that lists the main insights. Those come from simple rules, not a prediction model.
 
-```
-python -m http.server 8000
-```
+It also takes other sales files in CSV or Excel. If a file has no profit or discount column, those charts just don't show up.
 
-Then open http://localhost:8000. There is no build step.
+## Tech
 
-## Files
-
-| File | What it is |
-|---|---|
-| `index.html`, `style.css`, `app.js` | The dashboard, in plain HTML, CSS and JavaScript |
-| `Superstore_Sales.csv` | Cleaned dataset |
-
-## Data
-
-Sample Superstore, a public practice dataset about a US office supplies retailer.
+Python (Pandas) for cleaning the data, plain JavaScript, HTML and CSS for the dashboard, SheetJS for reading Excel files. The charts are SVG, no chart library. Hosted on Vercel.
