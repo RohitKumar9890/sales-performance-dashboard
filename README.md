@@ -2,6 +2,8 @@
 
 MarginMap is an interactive sales dashboard that shows where a retailer makes and loses money, built on 9,994 order lines from 2014 to 2017.
 
+**Live demo:** https://marginmap-lime.vercel.app
+
 ![Dashboard](dashboard.png)
 
 ## Pages
@@ -38,7 +40,6 @@ Then open http://localhost:8000. There is no build step.
 |---|---|
 | `index.html`, `style.css`, `app.js` | The dashboard, in plain HTML, CSS and JavaScript |
 | `Superstore_Sales.csv` | Cleaned dataset |
-| `POWER_BI_GUIDE.md` | Steps, Power Query and DAX to build the same report in Power BI |
 
 ## Data
 
